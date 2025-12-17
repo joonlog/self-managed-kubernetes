@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: pokerogue-unified-ingress
+  namespace: pokerogue
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+spec:
+  ingressClassName: nginx
+  # TLS is handled by HAProxy, not by Ingress
+  # This allows HAProxy to terminate SSL and forward HTTP to Ingress
+  rules:
+  - host: pokerogue.joonlog.store
+    http:
+      paths:
+      # Frontend: /* (API handled by separate host-less Ingress)
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: pokerogue-web
+            port:
+              number: 80

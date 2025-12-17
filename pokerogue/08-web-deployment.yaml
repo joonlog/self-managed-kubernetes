@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pokerogue-web
+  namespace: pokerogue
+  labels:
+    app: pokerogue-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pokerogue-web
+  template:
+    metadata:
+      labels:
+        app: pokerogue-web
+    spec:
+      containers:
+      - name: web
+        image: ksi05298/pokerogue-web:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
+          name: http
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "500m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        # Health check 비활성화 - Vite dev server가 불안정함
+        # livenessProbe:
+        #   httpGet:
+        #     path: /
+        #     port: 8000
+        #   initialDelaySeconds: 60
+        #   periodSeconds: 10
+        #   timeoutSeconds: 5
+        #   failureThreshold: 6
+        # readinessProbe:
+        #   httpGet:
+        #     path: /
+        #     port: 8000
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 10
+        #   timeoutSeconds: 5
+        #   failureThreshold: 3

@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:hub.docker.com)",
+      "WebFetch(domain:github.com)",
+      "Read(//root/**)",
+      "WebSearch",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(kubectl logs:*)",
+      "Bash(kubectl get deployment:*)",
+      "Bash(kubectl get pvc:*)",
+      "Bash(kubectl get pods:*)",
+      "WebFetch(domain:kubernetes.github.io)",
+      "Bash(kubectl describe:*)",
+      "Read(//etc/haproxy/**)",
+      "Bash(journalctl:*)",
+      "Bash(systemctl status:*)",
+      "Bash(netstat:*)",
+      "Bash(ssh:*)",
+      "Bash(curl -s https://raw.githubusercontent.com/pagefaultgames/pokerogue/beta/Dockerfile)",
+      "Bash(curl -s https://raw.githubusercontent.com/pagefaultgames/pokerogue/beta/.dockerignore)",
+      "Bash(curl -s https://raw.githubusercontent.com/pagefaultgames/pokerogue/main/.env)",
+      "Bash(curl -s https://raw.githubusercontent.com/pagefaultgames/rogueserver/main/Dockerfile)",
+      "Bash(curl -s https://raw.githubusercontent.com/pagefaultgames/rogueserver/master/Dockerfile)",
+      "Bash(kubectl get ingress -n pokerogue -o custom-columns=NAME:.metadata.name,FILE:.metadata.annotations)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

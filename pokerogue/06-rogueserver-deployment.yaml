@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pokerogue-server
+  namespace: pokerogue
+  labels:
+    app: pokerogue-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pokerogue-server
+  template:
+    metadata:
+      labels:
+        app: pokerogue-server
+    spec:
+      # DB가 준비될 때까지 대기
+      initContainers:
+      - name: wait-for-db
+        image: busybox:1.36
+        command: ['sh', '-c', 'until nc -z pokerogue-db 3306; do echo waiting for db; sleep 2; done;']
+      containers:
+      - name: rogueserver
+        image: ksi05298/rogueserver:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8001
+          name: api
+        env:
+        - name: debug
+          value: "true"
+        - name: dbaddr
+          value: "pokerogue-db:3306"
+        - name: dbuser
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-db-secret
+              key: MYSQL_USER
+        - name: dbpass
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-db-secret
+              key: MYSQL_PASSWORD
+        - name: dbname
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-db-secret
+              key: MYSQL_DATABASE
+        - name: gameurl
+          value: "https://pokerogue.joonlog.store:48443"
+        - name: callbackurl
+          value: "https://pokerogue.joonlog.store:48443/api"
+        - name: googleclientid
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-oauth-secret
+              key: GOOGLE_CLIENT_ID
+        - name: googlesecretid
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-oauth-secret
+              key: GOOGLE_SECRET_ID
+        - name: discordclientid
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-oauth-secret
+              key: DISCORD_CLIENT_ID
+        - name: discordsecretid
+          valueFrom:
+            secretKeyRef:
+              name: pokerogue-oauth-secret
+              key: DISCORD_CLIENT_SECRET
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "1Gi"
+            cpu: "1000m"
+        # Health checks 일시 비활성화 - API 경로 확인 후 재설정
+        # livenessProbe:
+        #   httpGet:
+        #     path: /
+        #     port: 8001
+        #   initialDelaySeconds: 30
+        #   periodSeconds: 10
+        # readinessProbe:
+        #   httpGet:
+        #     path: /
+        #     port: 8001
+        #   initialDelaySeconds: 10
+        #   periodSeconds: 5

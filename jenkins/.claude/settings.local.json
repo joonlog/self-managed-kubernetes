@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//etc/haproxy/**)",
+      "Bash(kubectl get:*)",
+      "Bash(kubectl describe:*)",
+      "Bash(kubectl logs:*)",
+      "Read(//root/nginx-ingress/**)",
+      "Bash(dmesg:*)",
+      "Bash(ssh:*)",
+      "Bash(kubectl top:*)",
+      "Bash(helm get values:*)",
+      "Bash(journalctl:*)",
+      "WebFetch(domain:www.jenkins.io)",
+      "Read(//root/gitlab/**)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
